@@ -8,7 +8,7 @@ For example, it seems one can implement ceto's current autoderef semantics for s
 
 ```c++
 auto foo(std::optional<SomeType>&& st, auto&& args...) {
-    return std::forward<SomeType>(st).value().foo(std::forward<decltype(args...)>(args...)
+    return std::forward<std::optional<SomeType>>(st).value().foo(std::forward<decltype(args...)>(args...)
 }
 ```
 
